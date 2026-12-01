@@ -1,30 +1,28 @@
-#include "api.h"
+#include "api-commands.h"
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <stdint.h>
-#include <string.h>
-#include <stdlib.h>   
-#include <ctype.h>     
-#include <errno.h>   
+#include <stdbool.h>
+#include <errno.h>
+#include <ctype.h>
 
-#include "logging/log.h"
 #include "device/device.h"
 #include "profiling/profiling.h"
 #include "systime/systime.h"
 
-#include "led-task.h"
-#include "button-task.h"
-#include "pi-task.h"
 #include "firmware.h"
-
+#include "led-task/led-task.h"
+#include "button-task/button-task.h"
+#include "pi-task/pi-task.h"
 
 #ifndef CALC_PI_DEFAULT_TERMS
 #define CALC_PI_DEFAULT_TERMS 1000000u
 #endif
 
+
 static bool parse_u32(const char *text, uint32_t *value)
 {
-    
     if (!isdigit((unsigned char)text[0])) {
         return false;
     }
@@ -41,15 +39,6 @@ static bool parse_u32(const char *text, uint32_t *value)
     return true;
 }
 
-
-typedef void (*api_callback_t)(const command_t *command);
-
-typedef struct
-{
-    const char *name;
-    const char *help;
-    api_callback_t callback;
-} api_command_t;
 
 static void cmd_info(const command_t *cmd)
 {
@@ -73,13 +62,16 @@ static void cmd_info(const command_t *cmd)
     printf("pico-sdk: %s\n", info.sdk_version);
 }
 
+
 static void cmd_uptime(const command_t *cmd)
 {
     (void)cmd;
-    uint64_t uptime_ms = systime_ms();
-    printf("uptime: %llu ms\n", (unsigned long long)uptime_ms);
-}
 
+    uint64_t uptime_ms = systime_ms();
+
+    printf("uptime: %llu ms\n",
+           (unsigned long long)uptime_ms);
+}
 
 
 static void print_led_state(void)
@@ -111,58 +103,67 @@ static void print_led_state(void)
            state_str, (unsigned int)period_ms);
 }
 
+
 static void cmd_led_enable(const command_t *command)
 {
     (void)command;
+
     led_task_set_state(LED_STATE_ON);
     print_led_state();
-
 }
+
 
 static void cmd_led_disable(const command_t *command)
 {
     (void)command;
+
     led_task_set_state(LED_STATE_OFF);
     print_led_state();
-
 }
+
 
 static void cmd_led_blink(const command_t *command)
 {
     (void)command;
+
     led_task_set_state(LED_STATE_BLINK);
     print_led_state();
 }
+
 
 static void cmd_led_period(const command_t *command)
 {
     uint32_t period_ms;
 
-    if (command->argc != 1 || !parse_u32(command->argv[0], &period_ms))
-    {
+    if (command->argc != 1 ||
+        !parse_u32(command->argv[0], &period_ms)) {
         printf("error: usage led_period <period_ms>\n");
         return;
     }
 
-    // годится ли такой период, решает задача светодиода
-    if (!led_task_set_period_ms(period_ms))
-    {
+    // Годится ли такой период, решает задача светодиода
+    if (!led_task_set_period_ms(period_ms)) {
         printf("error: period_ms must be greater than 0\n");
         return;
     }
 
-    // ответ: состояние и период светодиода
+    // Ответ: состояние и период светодиода
     print_led_state();
 }
+
 
 static void cmd_button(const command_t *command)
 {
     (void)command;
+
     bool pressed = button_task_is_pressed();
     uint32_t count = button_task_get_press_count();
+
     printf("button: %s, presses: %u\r\n",
-           pressed ? "pressed" : "released", (unsigned int)count);
+           pressed ? "pressed" : "released",
+           (unsigned int)count);
 }
+
 
 static void cmd_pi_start(const command_t *command)
 {
@@ -194,8 +195,10 @@ static void cmd_pi_start(const command_t *command)
         return;
     }
 
-    printf("pi: started, %u terms\r\n", (unsigned)terms);
+    printf("pi: started, %u terms\r\n",
+           (unsigned)terms);
 }
+
 
 static void cmd_pi(const command_t *command)
 {
@@ -223,77 +226,57 @@ static void cmd_pi(const command_t *command)
     }
 }
 
+
 static void cmd_profiling(const command_t *command)
 {
     (void)command;
 
-    #if PROFILING_ENABLED
-        for (uint32_t i = 0; i < PROFILING_STOPWATCH_COUNT; i++) {
-            profiling_result_t result;
+#if PROFILING_ENABLED
 
-            if (profiling_get(i, &result)) {
-                printf("%-10s count %-10u mean %.2f us  max %u us\n",
-                    result.name,
-                    (unsigned)result.count,
-                    result.mean_us,
-                    (unsigned)result.max_time_us);
-            }
+    for (uint32_t i = 0; i < PROFILING_STOPWATCH_COUNT; i++) {
+        profiling_result_t result;
+
+        if (profiling_get(i, &result)) {
+            printf("%-10s count %-10u mean %.2f us  max %u us\n",
+                   result.name,
+                   (unsigned)result.count,
+                   result.mean_us,
+                   (unsigned)result.max_time_us);
         }
-    #else
-        printf("profiling is disabled in this build\n");
-    #endif
+    }
+
+#else
+
+    printf("profiling is disabled in this build\n");
+
+#endif
 }
+
 
 static void cmd_profiling_reset(const command_t *command)
 {
     (void)command;
+
     profiling_reset();
+
     printf("profiling: reset\r\n");
 }
 
-static const api_command_t commands[] = {
-    { "info",            "device passport",                          cmd_info            },
-    { "uptime",          "time since reset",                         cmd_uptime          },
-    { "led_enable",      "turn led on",                          cmd_led_enable      },
-    { "led_disable",     "turn led off",                         cmd_led_disable     },
-    { "led_blink",       "blink the led",                            cmd_led_blink       },
-    { "led_period",      "set led blink period", cmd_led_period } ,
-    { "button",    "get button status",                   cmd_button    },
-    { "pi_start", "start pi calculation", cmd_pi_start },
-    { "pi",       "get pi result", cmd_pi       },
-    { "profiling",       "get profiling results",                    cmd_profiling       },
-    { "profiling_reset", "reset profiling results",                  cmd_profiling_reset },
+
+const api_command_t api_commands[] = {
+    { "info",            "device passport",         cmd_info            },
+    { "uptime",          "time since reset",        cmd_uptime          },
+    { "led_enable",      "turn led on",             cmd_led_enable      },
+    { "led_disable",     "turn led off",            cmd_led_disable     },
+    { "led_blink",       "blink the led",           cmd_led_blink       },
+    { "led_period",      "set led blink period",    cmd_led_period      },
+    { "button",          "get button status",       cmd_button          },
+    { "pi_start",        "start pi calculation",    cmd_pi_start        },
+    { "pi",              "get pi result",           cmd_pi              },
+    { "profiling",       "get profiling results",   cmd_profiling       },
+    { "profiling_reset", "reset profiling results", cmd_profiling_reset },
 };
 
-static const uint32_t command_count =
-    sizeof(commands) / sizeof(commands[0]);
 
-
-
-void api_handle(const command_t *cmd)
-{
-    
-    if (cmd->truncated) {
-        printf("error: command longer than 63 characters or 4 arguments\r\n");
-        return;
-    }
-
-    
-    if (strcmp(cmd->name, "help") == 0) {
-        printf("%-16s %s\r\n", "help", "list of commands");
-        for (uint32_t i = 0; i < command_count; i++) {
-            printf("%-16s %s\r\n", commands[i].name, commands[i].help);
-        }
-        return;
-    }
-
-    
-    for (uint32_t i = 0; i < command_count; i++) {
-        if (strcmp(cmd->name, commands[i].name) == 0) {
-            commands[i].callback(cmd);
-            return;
-        }
-    }
-
-    printf("error: unknown command '%s', try help\r\n", cmd->name);
-}
+const uint32_t api_command_count =
+    sizeof(api_commands) / sizeof(api_commands[0]);

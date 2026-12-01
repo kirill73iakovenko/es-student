@@ -1,9 +1,9 @@
 #include "led-task.h"
 
 #include "systime/systime.h"
-#include "pico/stdlib.h"
+#include "platform/platform.h"
 
-#define PICO_DEFAULT_LED_PIN 25
+
 #define LED_DEFAULT_PERIOD_US 1000000u
 // Состояние задачи: внутреннее связывание, только для этого файла
 static led_state_t led_state;
@@ -12,19 +12,12 @@ static uint64_t last_toggle_us;
 
 
 // Вспомогательная функция: из других файлов её не вызвать
-static void led_set(bool on)
-{
-    gpio_put(PICO_DEFAULT_LED_PIN, on);
-}
 
 
 
 void led_task_init(void)
 {
-    gpio_init(PICO_DEFAULT_LED_PIN);
-    gpio_set_dir(PICO_DEFAULT_LED_PIN, GPIO_OUT);
-    led_set(false);
-
+    
     led_state = LED_STATE_OFF;
     half_period_us = LED_DEFAULT_PERIOD_US / 2;
     last_toggle_us = systime_us();
@@ -37,10 +30,10 @@ void led_task_set_state(led_state_t state)
     // Действие при входе: выполняется один раз, в момент перехода
     switch (led_state) {
     case LED_STATE_OFF:
-        led_set(false);
+        platform_led_set(false);
         break;
     case LED_STATE_ON:
-        led_set(true);
+        platform_led_set(true);
         break;
     case LED_STATE_BLINK:
         // Первое переключение — на ближайшей итерации
@@ -63,7 +56,7 @@ void led_task_handle(void)
         break;
     case LED_STATE_BLINK:
         if (systime_period_elapsed(&last_toggle_us, half_period_us)) {
-            gpio_put(PICO_DEFAULT_LED_PIN, !gpio_get(PICO_DEFAULT_LED_PIN));
+           platform_led_set(!platform_led_get());
         }
         break;
     }

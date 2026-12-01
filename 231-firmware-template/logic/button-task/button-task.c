@@ -1,14 +1,14 @@
 #include "button-task.h"
-#include "led-task.h"
+#include "platform/platform.h"
 
 #include "systime/systime.h"
-#include "pico/stdlib.h"
+
 
 #include <stdint.h>
 #include <stdbool.h>
+#include <stddef.h>
 
 
-#define PICO_BUTTON_PIN 15
 
 typedef enum {
     RELEASED,
@@ -23,21 +23,23 @@ static uint64_t start_time_us = 0;
 static uint32_t button_count = 0;
 static const uint64_t BUTTON_DEBOUNCE_US = 20000;
 
-void button_task_init(void)
+
+static button_task_callback_t press_callback;
+
+void button_task_init(button_task_callback_t on_press)
 {
-    gpio_init(PICO_BUTTON_PIN);
-    gpio_set_dir(PICO_BUTTON_PIN, GPIO_IN);
-    gpio_pull_up(PICO_BUTTON_PIN);
+    press_callback = on_press;
 
     button_state = RELEASED;
     start_time_us = 0;
     button_count = 0;
 }
 
+
 void button_task_handle(void)
 {
     // Читаем состояние кнопки
-    bool pressed = !gpio_get(PICO_BUTTON_PIN);
+    bool pressed = platform_button_read();
 
     // Читаем текущее время в микросекундах
     uint64_t now_us = systime_us();
@@ -56,7 +58,9 @@ void button_task_handle(void)
         } else if (now_us - start_time_us >= BUTTON_DEBOUNCE_US) {
             button_state = PRESSED;
             button_count++;
-            led_task_next_state();
+            if (press_callback != NULL) {
+                 press_callback();
+            }
         }
         break;
 
