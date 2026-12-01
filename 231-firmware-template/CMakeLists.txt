@@ -13,6 +13,10 @@ add_compile_options(-Wall)
 
 add_subdirectory(../libs ${CMAKE_BINARY_DIR}/libs)
 
+target_compile_definitions(profiling PUBLIC
+    PROFILING_ENABLED=1
+)
+
 add_executable(${PROJECT_NAME}
     ${CMAKE_CURRENT_SOURCE_DIR}/main.c
     ${CMAKE_CURRENT_SOURCE_DIR}/led-task/led-task.c

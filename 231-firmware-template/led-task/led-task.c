@@ -27,7 +27,7 @@ void led_task_init(void)
 
     led_state = LED_STATE_OFF;
     half_period_us = LED_DEFAULT_PERIOD_US / 2;
-    last_toggle_us = time_us_64();
+    last_toggle_us = systime_us();
 }
 
 void led_task_set_state(led_state_t state)

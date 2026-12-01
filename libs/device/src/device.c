@@ -7,6 +7,13 @@
 #include "pico/version.h"
 #include "hardware/regs/sysinfo.h"
 
+
+#ifndef DEVICE_BOARD
+#define DEVICE_BOARD "unknown"
+#endif
+
+
+
 void device_get_info(device_info_t *info)
 {
     info->board = DEVICE_BOARD;

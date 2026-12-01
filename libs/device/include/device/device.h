@@ -2,20 +2,12 @@
 
 
 #include <stdint.h>
-#include "pico/unique_id.h"
 
-
-
-
-#ifndef DEVICE_BOARD
-#define DEVICE_BOARD "unknown"
-#endif
-
-
+#define DEVICE_SERIAL_SIZE 17u
 
 typedef struct {
     const char *board;
-    char serial[PICO_UNIQUE_BOARD_ID_SIZE_BYTES * 2 + 1];
+    char serial[DEVICE_SERIAL_SIZE];
     uint32_t manufacturer;
     uint32_t part;
     uint32_t revision;

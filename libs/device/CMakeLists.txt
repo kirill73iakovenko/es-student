@@ -10,7 +10,7 @@ target_include_directories(${LIB_NAME} PUBLIC
 
 target_link_libraries(${LIB_NAME}
     PRIVATE pico_stdlib
-    PUBLIC pico_unique_id
+    PRIVATE pico_unique_id
 )
 
 target_compile_definitions(${LIB_NAME} PRIVATE
