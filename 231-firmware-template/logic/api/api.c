@@ -21,7 +21,7 @@ void api_handle(const command_t *cmd)
     if (strcmp(cmd->name, "help") == 0) {
         printf("%-16s %s\r\n", "help", "list of commands");
         for (uint32_t i = 0; i < api_command_count; i++) {
-            printf("%-16s %s\r\n", api_commands[i].name, api_commands[i].description);
+            printf("%-16s %s\r\n", api_commands[i].name, api_commands[i].help);
         }
         return;
     }

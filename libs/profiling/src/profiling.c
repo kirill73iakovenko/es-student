@@ -1,8 +1,8 @@
 #include "profiling/profiling.h"
-#include "pico/stdlib.h"
-
 
 #if PROFILING_ENABLED
+
+#include "pico/stdlib.h"
 
 // Внутреннее устройство секундомера
 typedef struct {
