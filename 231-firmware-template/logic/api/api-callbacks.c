@@ -99,7 +99,7 @@ static void print_led_state(void)
 
     uint32_t period_ms = led_task_get_period_ms();
 
-    printf("led: %s, period: %u ms\r\n",
+    printf("led: %s, period %u ms\r\n",
            state_str, (unsigned int)period_ms);
 }
 
@@ -159,7 +159,7 @@ static void cmd_button(const command_t *command)
     bool pressed = button_task_is_pressed();
     uint32_t count = button_task_get_press_count();
 
-    printf("button: %s, presses: %u\r\n",
+    printf("button: %s, presses %u\r\n",
            pressed ? "pressed" : "released",
            (unsigned int)count);
 }
@@ -259,7 +259,7 @@ static void cmd_profiling_reset(const command_t *command)
 
     profiling_reset();
 
-    printf("profiling: reset\r\n");
+    printf("profiling reset\r\n");
 }
 
 
