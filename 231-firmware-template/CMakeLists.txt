@@ -13,7 +13,7 @@ add_compile_options(-Wall)
 
 add_subdirectory(../libs ${CMAKE_BINARY_DIR}/libs)
 
-target_compile_definitions(profiling PUBLIC PROFILING_ENABLED=0)
+target_compile_definitions(profiling PUBLIC PROFILING_ENABLED=1)
 
 
 add_library(platform STATIC
