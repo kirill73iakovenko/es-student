@@ -13,7 +13,3 @@ target_link_libraries(${LIB_NAME}
     
 )
 
-target_compile_definitions(profiling PUBLIC
-    PROFILING_ENABLED=1
-)
-

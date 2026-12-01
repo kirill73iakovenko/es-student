@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.17)
+cmake_minimum_required(VERSION 3.15)
 
 set(PICO_BOARD pico)
 set(PICO_PLATFORM rp2040)
@@ -13,7 +13,7 @@ add_compile_options(-Wall)
 
 add_subdirectory(../libs ${CMAKE_BINARY_DIR}/libs)
 
-target_compile_definitions(profiling PUBLIC PROFILING_ENABLED=1)
+target_compile_definitions(profiling PUBLIC PROFILING_ENABLED=0)
 
 
 add_library(platform STATIC
