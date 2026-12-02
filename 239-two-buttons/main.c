@@ -23,8 +23,8 @@ int main(){
     platform_init();
 
     led_task_init();
-    button_task_init(BUTTON_1, led_task_next_state);
-    button_task_init(BUTTON_2, led_task_next_period);
+    button_task_init(BUTTON_1, led_task_next_state, led_task_blink);
+    button_task_init(BUTTON_2, led_task_next_period, NULL);
 
     profiling_stopwatch_init(STOPWATCH_LOOP, "loop");
     profiling_stopwatch_init(STOPWATCH_COMMAND, "command");
