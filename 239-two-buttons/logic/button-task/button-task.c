@@ -30,7 +30,7 @@ typedef struct {
 
 static button_t buttons[BUTTON_COUNT];
 static const uint64_t BUTTON_DEBOUNCE_US = 20000;
-static const uint64_t BUTTON_LONG_PRESS_US = 1000000u;
+static const uint64_t BUTTON_LONG_PRESS_US = 1000000;
 
 
 
