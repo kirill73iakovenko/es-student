@@ -36,3 +36,4 @@
 ![](https://github.com/kirill73iakovenko/es-student/actions/workflows/check-2-3-8.yml/badge.svg)
 ![](https://github.com/kirill73iakovenko/es-student/actions/workflows/check-2-3-9.yml/badge.svg)
 ![](https://github.com/kirill73iakovenko/es-student/actions/workflows/check-2-3-9d.yml/badge.svg)
+![](https://github.com/kirill73iakovenko/es-student/actions/workflows/check-3-1-1.yml/badge.svg)
