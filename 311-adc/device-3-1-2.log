@@ -3,28 +3,44 @@
 устройство: 2e8a:000a
 серийный номер: E66098F29B2A2A39
 порт: COM3
-начало: 2026-12-06T16:11:31
+начало: 2026-12-06T16:26:04
    0.000 --> 
-   0.500 --> info
-   0.563 <-- info
-   0.563 <-- name: es-led-module
-   0.563 <-- version: 1.1.0
-   0.563 <-- project: 311-adc
-   0.563 <-- repo: https://github.com/kirill73iakovenko/es-student
-   0.563 <-- board: pico
-   0.563 <-- serial: E66098F29B2A2A39
-   0.563 <-- chip: manufacturer 0x927, part 0x0002, revision 1
-   0.563 <-- pico-sdk: 2.3.0
-   1.500 --> get_temp
-   1.563 <-- get_temp
-   1.563 <-- temp: 23.4 C
-   2.500 --> get_temp
-   2.563 <-- get_temp
-   2.563 <-- temp: 24.8 C
-   3.500 --> get_temp
-   3.563 <-- get_temp
-   3.563 <-- temp: 25.3 C
-   4.500 --> get_voltage
-   4.563 <-- get_voltage
-   4.563 <-- voltage: 0.563 V
-итог: отправлено кадров 6, принято строк 17
+   0.547 --> help
+   0.547 <-- help
+   0.547 <-- help             list of commands
+   0.547 <-- info             device passport
+   0.547 <-- uptime           time since reset
+   0.547 <-- led_enable       turn led on
+   0.547 <-- led_disable      turn led off
+   0.547 <-- led_blink        blink the led
+   0.547 <-- led_period       set led blink period
+   0.547 <-- button           get button status
+   0.547 <-- pi_start         start pi calculation
+   0.547 <-- pi               get pi result
+   0.547 <-- profiling        get profiling results
+   0.547 <-- profiling_reset  reset profiling results
+   0.547 <-- get_voltage      voltage on GP26, ADC input 0
+   0.610 <-- get_temp         chip temperature, degrees Celsius
+   1.547 --> info
+   1.610 <-- info
+   1.610 <-- name: es-led-module
+   1.610 <-- version: 1.1.0
+   1.610 <-- project: 311-adc
+   1.610 <-- repo: https://github.com/kirill73iakovenko/es-student
+   1.610 <-- board: pico
+   1.610 <-- serial: E66098F29B2A2A39
+   1.610 <-- chip: manufacturer 0x927, part 0x0002, revision 1
+   1.610 <-- pico-sdk: 2.3.0
+   2.594 --> get_temp
+   2.657 <-- get_temp
+   2.657 <-- temp: 22.9 C
+   3.594 --> get_temp
+   3.657 <-- get_temp
+   3.657 <-- temp: 25.3 C
+   4.657 --> get_temp
+   4.719 <-- get_temp
+   4.719 <-- temp: 25.7 C
+   5.704 --> get_voltage
+   5.766 <-- get_voltage
+   5.782 <-- voltage: 0.544 V
+итог: отправлено кадров 7, принято строк 32
