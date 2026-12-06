@@ -3,28 +3,28 @@
 устройство: 2e8a:000a
 серийный номер: E66098F29B2A2A39
 порт: COM3
-начало: 2026-12-06T15:51:15
+начало: 2026-12-06T16:11:31
    0.000 --> 
    0.500 --> info
    0.563 <-- info
    0.563 <-- name: es-led-module
    0.563 <-- version: 1.1.0
    0.563 <-- project: 311-adc
-   0.578 <-- repo: https://github.com/kirill73iakovenko/es-student
-   0.578 <-- board: pico
-   0.578 <-- serial: E66098F29B2A2A39
-   0.578 <-- chip: manufacturer 0x927, part 0x0002, revision 1
-   0.578 <-- pico-sdk: 2.3.0
-   1.516 --> get_temp
-   1.578 <-- get_temp
-   1.578 <-- temp: 26.2 C
-   2.516 --> get_temp
-   2.578 <-- get_temp
-   2.578 <-- temp: 26.2 C
-   3.516 --> get_temp
-   3.578 <-- get_temp
-   3.578 <-- temp: 26.2 C
-   4.516 --> get_voltage
-   4.578 <-- get_voltage
-   4.641 <-- voltage: 0.52932125 V
+   0.563 <-- repo: https://github.com/kirill73iakovenko/es-student
+   0.563 <-- board: pico
+   0.563 <-- serial: E66098F29B2A2A39
+   0.563 <-- chip: manufacturer 0x927, part 0x0002, revision 1
+   0.563 <-- pico-sdk: 2.3.0
+   1.500 --> get_temp
+   1.563 <-- get_temp
+   1.563 <-- temp: 23.4 C
+   2.500 --> get_temp
+   2.563 <-- get_temp
+   2.563 <-- temp: 24.8 C
+   3.500 --> get_temp
+   3.563 <-- get_temp
+   3.563 <-- temp: 25.3 C
+   4.500 --> get_voltage
+   4.563 <-- get_voltage
+   4.563 <-- voltage: 0.563 V
 итог: отправлено кадров 6, принято строк 17

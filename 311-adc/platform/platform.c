@@ -56,7 +56,7 @@ float platform_temp_read(void){
     
     adc_select_input(ADC_TEMP_CHANNEL);
     float temp_V = adc_read() * ADC_VREF_V / ADC_LEVELS;
-    float temp_C = 27 - (temp_V - 0.706)/0.001721;
+    float temp_C = 27.0f - (temp_V - 0.706f) / 0.001721f;
     return temp_C;
 
 }

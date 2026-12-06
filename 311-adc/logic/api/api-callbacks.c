@@ -268,7 +268,7 @@ static void cmd_get_voltage(const command_t *command){
     (void)command;
 
     float voltage = platform_voltage_read();
-    printf("voltage: %.8f V\r\n", voltage);
+    printf("voltage: %.3f V\r\n", voltage);
 }
 
 static void cmd_get_temp(const command_t *command){
