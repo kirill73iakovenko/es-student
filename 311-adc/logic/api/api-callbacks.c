@@ -22,6 +22,7 @@
 #define CALC_PI_DEFAULT_TERMS 1000000u
 #endif
 
+#define TELEMETRY_DEFAULT_PERIOD_MS 100
 
 static bool parse_u32(const char *text, uint32_t *value)
 {
@@ -39,6 +40,14 @@ static bool parse_u32(const char *text, uint32_t *value)
 
     *value = (uint32_t)number;
     return true;
+}
+
+void api_print_telemetry(const telemetry_record_t *record)
+{
+    printf("tm: %llu %.3f %.1f\r\n",
+           (unsigned long long)record->time_us,
+           record->voltage_v,
+           record->temp_c);
 }
 
 
@@ -279,6 +288,39 @@ static void cmd_get_temp(const command_t *command){
 }
 
 
+static void cmd_tm_start(const command_t *command){
+    (void)command;
+    uint32_t period_ms = TELEMETRY_DEFAULT_PERIOD_MS;
+
+    if (command->argc > 1) {
+        printf("error: usage telemetry_start [<period_ms>]\r\n");
+        return;
+    }
+
+    if (command->argc == 1) {
+        if (!parse_u32(command->argv[0], &period_ms)) {
+            printf("error: usage telemetry_start [<period_ms>]\r\n");
+            return;
+        }
+    }
+
+    if (!telemetry_task_start(period_ms)) {
+        printf("error: period_ms must be at least 10\r\n");
+        return;
+    }
+
+    printf("telemetry: started, period %u ms\r\n",
+           (unsigned)period_ms);
+}
+
+
+static void cmd_tm_stop(const command_t *command){
+    (void)command;
+
+    telemetry_task_stop();
+
+    printf("telemetry: stopped\r\n");
+}
 const api_command_t api_commands[] = {
     { "info",            "device passport",         cmd_info            },
     { "uptime",          "time since reset",        cmd_uptime          },
@@ -293,6 +335,8 @@ const api_command_t api_commands[] = {
     { "profiling_reset", "reset profiling results", cmd_profiling_reset },
     { "get_voltage",     "voltage on GP26, ADC input 0", cmd_get_voltage     },
     { "get_temp",        "chip temperature, degrees Celsius", cmd_get_temp        },
+    { "tm_start", "start telemetry task",    cmd_tm_start        },
+    { "tm_stop",  "stop telemetry task",     cmd_tm_stop         },
 };
 
 

@@ -14,7 +14,8 @@ enum {
     STOPWATCH_COMMAND,
     STOPWATCH_LED,
     STOPWATCH_BUTTON,
-    STOPWATCH_PI
+    STOPWATCH_PI,
+    STOPWATCH_TELEMETRY
 };
 
 int main(){ 
@@ -24,6 +25,7 @@ int main(){
 
     led_task_init();
     button_task_init(led_task_next_state);
+    telemetry_task_init(api_print_telemetry);
     
     profiling_stopwatch_init(STOPWATCH_LOOP, "loop");
     profiling_stopwatch_init(STOPWATCH_COMMAND, "command");
@@ -56,6 +58,10 @@ int main(){
         profiling_start(STOPWATCH_PI);
         pi_task_handle();
         profiling_stop(STOPWATCH_PI);
+
+        profiling_start(STOPWATCH_TELEMETRY);
+        telemetry_task_handle();
+        profiling_stop(STOPWATCH_TELEMETRY);
 
         profiling_stop(STOPWATCH_LOOP);
     }
