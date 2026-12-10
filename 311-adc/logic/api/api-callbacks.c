@@ -293,13 +293,13 @@ static void cmd_tm_start(const command_t *command){
     uint32_t period_ms = TELEMETRY_DEFAULT_PERIOD_MS;
 
     if (command->argc > 1) {
-        printf("error: usage telemetry_start [<period_ms>]\r\n");
+        printf("error: usage tm_start [<period_ms>]\r\n");
         return;
     }
 
     if (command->argc == 1) {
         if (!parse_u32(command->argv[0], &period_ms)) {
-            printf("error: usage telemetry_start [<period_ms>]\r\n");
+            printf("error: usage tm_start [<period_ms>]\r\n");
             return;
         }
     }

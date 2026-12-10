@@ -37,20 +37,22 @@ void telemetry_task_handle(void){
         break;
     
     case TELEMETRY_STATE_RUN: {
-        uint64_t now_us = systime_us();
 
          if (first_record ||
-            now_us - last_record_us >=
-            (uint64_t)telemetry_period_ms * 1000u) {
+            systime_period_elapsed(
+                &last_record_us,
+                (uint64_t)telemetry_period_ms * 1000u)) {
 
             telemetry_record_t record;
 
-            record.time_us = now_us;
+            record.time_us = systime_us();
             record.voltage_v = platform_voltage_read();
             record.temp_c = platform_temp_read();
 
-            last_record_us = now_us;
-            first_record = false;
+            if (first_record) {
+                last_record_us = record.time_us;
+                first_record = false;
+            }
 
             if (callback) {
                 callback(&record);
