@@ -321,6 +321,22 @@ static void cmd_tm_stop(const command_t *command){
 
     printf("telemetry: stopped\r\n");
 }
+
+static void cmd_charge_on(const command_t *command){
+    (void)command;
+
+    platform_charge_set(true);
+
+    printf("charge: on\r\n");
+}
+
+static void cmd_charge_off(const command_t *command){
+    (void)command;
+
+    platform_charge_set(false);
+
+    printf("charge: off\r\n");
+}
 const api_command_t api_commands[] = {
     { "info",            "device passport",         cmd_info            },
     { "uptime",          "time since reset",        cmd_uptime          },
@@ -337,6 +353,8 @@ const api_command_t api_commands[] = {
     { "get_temp",        "chip temperature, degrees Celsius", cmd_get_temp        },
     { "tm_start", "start telemetry task",    cmd_tm_start        },
     { "tm_stop",  "stop telemetry task",     cmd_tm_stop         },
+    { "charge_on",  "charge on",     cmd_charge_on         },
+    { "charge_off",  "charge off",     cmd_charge_off         },
 };
 
 
